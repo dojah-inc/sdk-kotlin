@@ -14,6 +14,7 @@ import com.dojah.kyc_sdk_kotlin.ui.base.NavigationViewModel
 import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.CaptureBackDocFragment
 import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.CaptureDocumentFragment
 import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.CaptureSelfieFragment
+import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.LivenessWebViewFragment
 import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.CaptureUtilityBillFragment
 import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.DecisionErrorFragment
 import com.dojah.kyc_sdk_kotlin.ui.main.fragment.datacollection.DojahCountryErrorFragment
@@ -44,6 +45,7 @@ object Routes {
     const val upload_doc_route = "upload_doc_route"
     const val upload_back_doc_route = "upload_back_doc_route"
     const val capture_selfie_fragment = "capture_selfie_fragment"
+    const val liveness_webview_fragment = "liveness_webview_fragment"
     const val preview_selfie_fragment = "preview_selfie_fragment"
     const val error_fragment = "error_fragment"
     const val decision_error_fragment = "decision_error_fragment"
@@ -144,6 +146,7 @@ class DojahNavGraph {
                 ) {
                     fragment<EmptyFragment>(Routes.index_page)
                     fragment<CaptureSelfieFragment>(Routes.capture_selfie_fragment)
+                    fragment<LivenessWebViewFragment>(Routes.liveness_webview_fragment)
                     fragment<CaptureDocumentFragment>(Routes.capture_doc_route)
                     fragment<CaptureBackDocFragment>(Routes.capture_back_doc_route)
                     fragment<UploadFrontDocFragment>(Routes.upload_doc_route)

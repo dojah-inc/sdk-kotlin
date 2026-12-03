@@ -92,6 +92,8 @@
     <string name="please_make_sure_you_are_in_a_well_lit_environment">Please make sure you are in a well lit environment</string>
     <string name="flip_camera">Flip camera</string>
     <string name="place_your_face_in_the_circle_and_click_capture">Position your face ONLY within the dotted shape</string>
+    <string name="liveness_needs_review">This selfie needs a manual review.</string>
+    <string name="liveness_try_again">We could not complete the selfie check. Please try again.</string>
     <string name="about_to_capture_selfie_label">Image now in frame and about to capture</string>
     <string name="now_capturing_selfie_label">Hold still, capturing…</string>
     <string name="if_blurry">If the image is blurry or dark, you may retake the photo by pressing the designated button.</string>

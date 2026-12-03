@@ -78,7 +78,7 @@ class SelfieDisclaimerFragment : ErrorFragment(R.layout.dialog_selfie_disclaimer
     }
 
     private fun continueSelfie() {
-        navViewModel.navigate(Routes.capture_selfie_fragment)
+        navViewModel.navigate(Routes.liveness_webview_fragment)
     }
 
     private fun showPermissionError(onAllowClicked: () -> Unit) {

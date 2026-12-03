@@ -113,23 +113,23 @@ private val businessOptions = listOf("cac")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GreetingMain(context: Activity) {
-    var widgetIdText by rememberSaveable { mutableStateOf("6ae96d295ba8f285451befd8") }
+    var widgetIdText by rememberSaveable { mutableStateOf("6ae9806e85a1a53e89086f93") }
     var refrenceIdText by rememberSaveable { mutableStateOf("") }
     var emailText by rememberSaveable { mutableStateOf("") }
-    var extraFirstNameText by rememberSaveable { mutableStateOf("Abdul") }
-    var extraLastNameText by rememberSaveable { mutableStateOf("Ola") }
+    var extraFirstNameText by rememberSaveable { mutableStateOf("") }
+    var extraLastNameText by rememberSaveable { mutableStateOf("") }
     //  dd-mm-yyyy
-    var extraDobText by rememberSaveable { mutableStateOf("02-03-1991") }
+    var extraDobText by rememberSaveable { mutableStateOf("") }
     var extraEmailText by rememberSaveable { mutableStateOf("") }
-    var govDataOption by rememberSaveable { mutableStateOf(govDataOptions.first() to "323323232323") }
-    var govIdOption by rememberSaveable { mutableStateOf(govIdOptions.first() to "https://nairametrics.com/wp-content/uploads/2013/11/nigeria-national-identity-smart-cards-combine-id-and-mastercard.jpg") }
-    var businessOption by rememberSaveable { mutableStateOf(businessOptions.first() to "3081661") }
+    var govDataOption by rememberSaveable { mutableStateOf(govDataOptions.first() to "") }
+    var govIdOption by rememberSaveable { mutableStateOf(govIdOptions.first() to "") }
+    var businessOption by rememberSaveable { mutableStateOf(businessOptions.first() to "") }
     var govDataText by rememberSaveable { mutableStateOf(govDataOption.second) }
     var govIdText by rememberSaveable { mutableStateOf(govIdOption.second) }
     var addressText by rememberSaveable { mutableStateOf("") }
     var businessText by rememberSaveable { mutableStateOf(businessOption.second) }
-    var latitudeText by rememberSaveable { mutableStateOf("40.71") }
-    var longitudeText by rememberSaveable { mutableStateOf(" 74.01") }
+    var latitudeText by rememberSaveable { mutableStateOf("") }
+    var longitudeText by rememberSaveable { mutableStateOf(" ") }
     var idHistory = remember { mutableStateListOf<Pair<String, String>>() }
     val lifecycleOwner = LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsState()
@@ -518,12 +518,12 @@ fun GreetingMain(context: Activity) {
                                 passport = govIdOption.second.takeIf { it.isNotBlank() && govIdOption.first == "passport" },
                                 national = govIdOption.second.takeIf { it.isNotBlank() && govIdOption.first == "national" },
                             ),
-                            govData = GovData(
-                                dl = govDataOption.second.takeIf { it.isNotBlank() && govDataOption.first == "dl" },
-                                nin = govDataOption.second.takeIf { it.isNotBlank() && govDataOption.first == "nin" },
-                                bvn = "22185379474",
-                                vnin = govDataOption.second.takeIf { it.isNotBlank() && govDataOption.first == "vnin" },
-                            ),
+//                            govData = GovData(
+//                                dl = govDataOption.second.takeIf { it.isNotBlank() && govDataOption.first == "dl" },
+//                                nin = govDataOption.second.takeIf { it.isNotBlank() && govDataOption.first == "nin" },
+//                                bvn = "22185379474",
+//                                vnin = govDataOption.second.takeIf { it.isNotBlank() && govDataOption.first == "vnin" },
+//                            ),
                             businessData = BusinessData(
                                 cac = businessOption.second.takeIf { it.isNotBlank() && businessOption.first == "cac" },
                             ),

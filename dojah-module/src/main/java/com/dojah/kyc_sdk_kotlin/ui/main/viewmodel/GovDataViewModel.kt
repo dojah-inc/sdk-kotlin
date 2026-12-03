@@ -1596,6 +1596,10 @@ class GovDataViewModel(
         )
     }
 
+    fun livenessReferenceId(): String? {
+        return getAuthDataFromPref()?.initData?.authData?.verificationId?.toString()
+    }
+
     fun getCurrentPage(currentPage: String): Step? {
         val currentPageIndex = prefManager.getCurrentPageIndex()
         val steps = getAuthDataFromPref()?.initData?.authData?.pages

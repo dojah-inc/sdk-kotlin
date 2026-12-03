@@ -629,6 +629,8 @@ class DojahMainActivity : AppCompatActivity() {
     }
 
     private fun onHideKeyboard() {
+        val route = findNavController(R.id.nav_host_fragment).currentDestination?.route
+        if (route == Routes.liveness_webview_fragment) return
         binding?.footer?.isVisible = true
 
     }
