@@ -54,8 +54,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import okhttp3.logging.HttpLoggingInterceptor
 import timber.log.Timber
-import kotlin.math.max
-
 
 class DojahMainActivity : AppCompatActivity() {
     companion object {
@@ -426,7 +424,10 @@ class DojahMainActivity : AppCompatActivity() {
                     val lastPageIndex = navViewModel.getCurrentPageIndex()
                     val indexOfCurrent = pages.indexOfFirst { it.name == currentRoute }
 
-                    val resolvedCurrentIndex = max(lastPageIndex ?: -1, indexOfCurrent)
+                    // Toolbar back clears the stored index, so the current route
+                    // is the only position left. A stored index is the page that
+                    // was opened and must stay the source for the next step.
+                    val resolvedCurrentIndex = lastPageIndex ?: indexOfCurrent
 
                     val skipNextScreen = eventValue.first?.getBoolean(
                         NavArguments.skipNext, false
@@ -438,7 +439,8 @@ class DojahMainActivity : AppCompatActivity() {
                     navViewModel.setCurrentPageIndex(nextIndex)
 
                     if (nextIndex <= pages.size - 1) {
-                        var nextRoute = pages[nextIndex].name ?: ""
+                        var openedIndex = nextIndex
+                        var nextRoute = pages[openedIndex].name ?: ""
                         if (nextRoute == KycPages.COUNTRY.serverKey) {
                             // if nextRoute is Country page,
                             // check if country is more than one
@@ -449,10 +451,11 @@ class DojahMainActivity : AppCompatActivity() {
 //
                             if (isSingleCountry) {
                                 //skip country page and auto-select the country
-                                val nextNextIndex = (nextIndex + 1).coerceAtMost(pages.size - 1)
+                                openedIndex = (nextIndex + 1).coerceAtMost(pages.size - 1)
                                 nextRoute =
-                                    pages[nextNextIndex].name
+                                    pages[openedIndex].name
                                         ?: ""
+                                navViewModel.setCurrentPageIndex(openedIndex)
                             }
                         }
                         navViewModel.pushNextDojahRoute(nextRoute)

@@ -151,6 +151,10 @@ class NavigationViewModel(
         emailEntity: SimpleResponseEntity?,
     ) {
         if (emailEntity?.continueVerification == true) {
+            // The saved auth steps were just replaced. The previous index
+            // belongs to the old list, and EmptyFragment starts the flow again.
+            setLastPageIndex(-1)
+            setCurrentPageIndex(-1)
             updateCurrentSteps(
                 emptyList()
             )
